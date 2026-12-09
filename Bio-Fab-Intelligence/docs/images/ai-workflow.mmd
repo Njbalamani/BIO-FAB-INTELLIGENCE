@@ -1,0 +1,12 @@
+flowchart LR
+    REQ["Prediction request<br/>(features)"]
+    PROXY["Backend AiClientService"]
+    FAST["FastAPI /ai/v1/*"]
+    REG["ModelRegistry<br/>(trained on startup)"]
+    PRED["Prediction + attributions"]
+    DISC["Disclaimer + model version"]
+    RES["Response to client"]
+
+    REQ --> PROXY --> FAST --> REG
+    REG --> PRED --> RES
+    REG --> DISC --> RES

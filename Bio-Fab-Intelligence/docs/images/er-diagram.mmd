@@ -1,0 +1,20 @@
+erDiagram
+    FACILITY ||--o{ PRODUCTION_LINE : hosts
+    PRODUCTION_LINE ||--o{ BIOREACTOR : contains
+    BIOREACTOR ||--o{ PROCESS_SENSOR : monitors
+    BIOREACTOR ||--o{ FERMENTATION_RUN : runs
+    FERMENTATION_RUN ||--o{ PROCESS_READING : produces
+    FERMENTATION_RUN ||--o{ PROCESS_PARAMETER : defines
+    FERMENTATION_RUN ||--o| PRODUCTION_BATCH : yields
+    PRODUCTION_BATCH ||--o{ QUALITY_MEASUREMENT : evaluated_by
+    PRODUCTION_LINE ||--o{ PRODUCTION_BATCH : schedules
+    BIOREACTOR ||--o{ PROCESS_DEVIATION : raises
+    FERMENTATION_RUN ||--o{ PROCESS_DEVIATION : raises
+    BIOREACTOR ||--o{ CONTAMINATION_ALERT : raises
+    RAW_MATERIAL ||--o{ MATERIAL_USAGE : used_in
+    PRODUCTION_BATCH ||--o{ MATERIAL_USAGE : consumes
+    FACILITY ||--o{ EQUIPMENT : owns
+    EQUIPMENT ||--o{ EQUIPMENT_MAINTENANCE : scheduled_for
+    FACILITY ||--o{ PRODUCTION_METRIC : reports
+    USER }o--o{ ROLE : assigned
+    USER ||--o{ NOTIFICATION : receives

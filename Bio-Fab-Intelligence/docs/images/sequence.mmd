@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as User
+    participant SPA as React SPA
+    participant NG as Nginx
+    participant API as Spring Boot API
+    participant SEC as JwtAuthenticationFilter
+    participant SVC as AnalyticsService
+    participant DB as PostgreSQL
+
+    U->>SPA: Open dashboard
+    SPA->>NG: GET /api/v1/analytics/overview (Bearer JWT)
+    NG->>API: proxy /api
+    API->>SEC: validate token
+    SEC-->>API: authenticated principal
+    API->>SVC: aggregate KPIs
+    SVC->>DB: queries
+    DB-->>SVC: rows
+    SVC-->>API: DTO
+    API-->>NG: ApiResponse{data}
+    NG-->>SPA: JSON
+    SPA-->>U: Render charts & cards

@@ -1,0 +1,34 @@
+# Secrets & environment
+.env
+*.env.local
+
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+ai-service/__pycache__/
+ai-service/.pytest_cache/
+**/__pycache__/
+*.pyc
+
+# Tooling downloaded during setup
+.tools/
+
+# Logs & local data
+*.log
+logs/
+data/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Test/eval artifacts
+backend/target/surefire-reports/
+
+# Generated frontend config / build info
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts

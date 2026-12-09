@@ -1,0 +1,102 @@
+name: biofab
+
+services:
+  timescaledb:
+    image: timescale/timescaledb:2.17.2-pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-biofab}
+      POSTGRES_USER: ${POSTGRES_USER:-biofab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-biofab}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/docker:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-biofab} -d ${POSTGRES_DB:-biofab}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  mqtt:
+    image: eclipse-mosquitto:2.0
+    volumes:
+      - ./infrastructure/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquittodata:/mosquitto/data
+    ports:
+      - "1883:1883"
+    restart: unless-stopped
+
+  ai-service:
+    build:
+      context: ./ai-service
+    environment:
+      LOG_LEVEL: INFO
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/ai/v1/health"]
+      interval: 20s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      SPRING_PROFILE: prod
+      DB_URL: jdbc:postgresql://timescaledb:5432/${POSTGRES_DB:-biofab}
+      DB_USER: ${POSTGRES_USER:-biofab}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-biofab}
+      JPA_DDL_AUTO: ${JPA_DDL_AUTO:-update}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      CACHE_TYPE: ${CACHE_TYPE:-redis}
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-this-is-a-development-only-secret-key-please-override-32bytes-min}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+      JWT_REFRESH_EXPIRATION_MS: ${JWT_REFRESH_EXPIRATION_MS:-604800000}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost,http://localhost:8088,http://localhost:5173}
+      AI_SERVICE_URL: http://ai-service:8000
+      MONITOR_AGENT_KEY: ${MONITOR_AGENT_KEY:-change-me-agent-key}
+      SEED_ENABLED: ${SEED_ENABLED:-true}
+      RATE_LIMIT_RPM: ${RATE_LIMIT_RPM:-240}
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ai-service:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 20s
+      timeout: 5s
+      start_period: 60s
+      retries: 10
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8088:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  redisdata:
+  mosquittodata:

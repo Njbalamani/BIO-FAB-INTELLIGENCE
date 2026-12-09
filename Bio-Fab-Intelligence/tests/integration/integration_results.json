@@ -1,0 +1,525 @@
+{
+  "passed": 47,
+  "failed": 0,
+  "total": 47,
+  "results": [
+    {
+      "name": "auth health (public)",
+      "method": "GET",
+      "path": "/auth/health",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "login admin",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "Login successful"
+    },
+    {
+      "name": "users/me (admin)",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "facilities",
+      "method": "GET",
+      "path": "/facilities",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "production lines",
+      "method": "GET",
+      "path": "/production-lines",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "bioreactors",
+      "method": "GET",
+      "path": "/bioreactors",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "fermentation runs",
+      "method": "GET",
+      "path": "/fermentation?page=0&size=5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "batches",
+      "method": "GET",
+      "path": "/batches?page=0&size=5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "materials",
+      "method": "GET",
+      "path": "/materials",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "low stock",
+      "method": "GET",
+      "path": "/materials/low-stock",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "process parameters",
+      "method": "GET",
+      "path": "/process-parameters",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "quality",
+      "method": "GET",
+      "path": "/quality",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "quality summary",
+      "method": "GET",
+      "path": "/quality/summary",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "deviations summary",
+      "method": "GET",
+      "path": "/deviations/summary",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "equipment",
+      "method": "GET",
+      "path": "/equipment",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "maintenance summary",
+      "method": "GET",
+      "path": "/maintenance/summary",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "sensors",
+      "method": "GET",
+      "path": "/sensors",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "contamination",
+      "method": "GET",
+      "path": "/contamination",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "notifications",
+      "method": "GET",
+      "path": "/notifications?page=0&size=5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "unread count",
+      "method": "GET",
+      "path": "/notifications/unread-count",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "analytics overview",
+      "method": "GET",
+      "path": "/analytics/overview",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "analytics kpis",
+      "method": "GET",
+      "path": "/analytics/kpis",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "production trend",
+      "method": "GET",
+      "path": "/analytics/production-trend?days=7",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "ai health",
+      "method": "GET",
+      "path": "/analytics/ai-health",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "predictions",
+      "method": "GET",
+      "path": "/analytics/predictions",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "infrastructure system",
+      "method": "GET",
+      "path": "/infrastructure/system",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "infrastructure nodes",
+      "method": "GET",
+      "path": "/infrastructure/nodes",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "audit logs (admin)",
+      "method": "GET",
+      "path": "/admin/audit-logs",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "admin stats",
+      "method": "GET",
+      "path": "/admin/stats",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "no-token -> 401",
+      "method": "GET",
+      "path": "/facilities",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "ok": true,
+      "detail": "Unauthorized"
+    },
+    {
+      "name": "bad-token -> 401",
+      "method": "GET",
+      "path": "/facilities",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "ok": true,
+      "detail": "Unauthorized"
+    },
+    {
+      "name": "register viewer",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 200,
+      "expected": [
+        200,
+        201
+      ],
+      "ok": true,
+      "detail": "Registration successful"
+    },
+    {
+      "name": "login viewer",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "Login successful"
+    },
+    {
+      "name": "viewer can read facilities",
+      "method": "GET",
+      "path": "/facilities",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "viewer blocked from admin (403)",
+      "method": "GET",
+      "path": "/admin/users",
+      "status": 403,
+      "expected": [
+        403
+      ],
+      "ok": true,
+      "detail": "Access denied"
+    },
+    {
+      "name": "facility validation (400)",
+      "method": "POST",
+      "path": "/facilities",
+      "status": 400,
+      "expected": [
+        400
+      ],
+      "ok": true,
+      "detail": "name: must not be blank; code: must not be blank"
+    },
+    {
+      "name": "create facility",
+      "method": "POST",
+      "path": "/facilities",
+      "status": 200,
+      "expected": [
+        200,
+        201
+      ],
+      "ok": true,
+      "detail": "Facility created"
+    },
+    {
+      "name": "read facility by id",
+      "method": "GET",
+      "path": "/facilities/5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "update facility name",
+      "method": "PUT",
+      "path": "/facilities/5",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "Facility updated"
+    },
+    {
+      "name": "postgres row exists",
+      "method": "DB",
+      "path": "facilities.id=5",
+      "status": "FAC-SMOKE-1796806870|Smoke Test Facility (updated)",
+      "expected": "FAC-SMOKE-1796806870",
+      "ok": true,
+      "detail": "FAC-SMOKE-1796806870|Smoke Test Facility (updated)"
+    },
+    {
+      "name": "delete facility",
+      "method": "DELETE",
+      "path": "/facilities/5",
+      "status": 200,
+      "expected": [
+        200,
+        204
+      ],
+      "ok": true,
+      "detail": "Facility deleted"
+    },
+    {
+      "name": "deleted facility 404",
+      "method": "GET",
+      "path": "/facilities/5",
+      "status": 404,
+      "expected": [
+        404
+      ],
+      "ok": true,
+      "detail": "Facility not found: 5"
+    },
+    {
+      "name": "AI yield estimate",
+      "method": "POST",
+      "path": "/ai/yield/estimate",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "AI bioprocess analyze",
+      "method": "POST",
+      "path": "/ai/bioprocess/analyze",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "ingest wrong key (401)",
+      "method": "POST",
+      "path": "/infrastructure/ingest",
+      "status": 401,
+      "expected": [
+        401
+      ],
+      "ok": true,
+      "detail": "Invalid agent key"
+    },
+    {
+      "name": "ingest node metrics",
+      "method": "POST",
+      "path": "/infrastructure/ingest",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    },
+    {
+      "name": "nodes include smoke-node",
+      "method": "GET",
+      "path": "/infrastructure/nodes",
+      "status": 200,
+      "expected": [
+        200
+      ],
+      "ok": true,
+      "detail": "OK"
+    }
+  ]
+}

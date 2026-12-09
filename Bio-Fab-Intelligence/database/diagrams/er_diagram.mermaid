@@ -1,0 +1,156 @@
+erDiagram
+    USER ||--o{ USER_ROLE : has
+    ROLE ||--o{ USER_ROLE : assigned
+    FACILITY ||--o{ PRODUCTION_LINE : contains
+    PRODUCTION_LINE ||--o{ BIOREACTOR : hosts
+    BIOREACTOR ||--o{ PROCESS_SENSOR : monitors
+    BIOREACTOR ||--o{ PROCESS_READING : records
+    BIOREACTOR ||--o{ FERMENTATION_RUN : runs
+    FERMENTATION_RUN ||--o{ PROCESS_READING : generates
+    FERMENTATION_RUN ||--o{ PROCESS_PARAMETER : configures
+    FERMENTATION_RUN ||--o{ PRODUCTION_BATCH : produces
+    FERMENTATION_RUN ||--o{ QUALITY_MEASUREMENT : sampled
+    PRODUCTION_LINE ||--o{ PRODUCTION_BATCH : schedules
+    PRODUCTION_BATCH ||--o{ QUALITY_MEASUREMENT : inspected
+    PRODUCTION_BATCH ||--o{ MATERIAL_USAGE : consumes
+    PRODUCTION_BATCH ||--o{ PROCESS_DEVIATION : flags
+    PRODUCTION_BATCH ||--o{ YIELD_PREDICTION : predicted
+    RAW_MATERIAL ||--o{ MATERIAL_USAGE : used_in
+    BIOREACTOR ||--o{ PROCESS_DEVIATION : reports
+    BIOREACTOR ||--o{ CONTAMINATION_ALERT : raises
+    FACILITY ||--o{ EQUIPMENT : owns
+    EQUIPMENT ||--o{ EQUIPMENT_MAINTENANCE : serviced
+    FACILITY ||--o{ PRODUCTION_METRIC : measures
+    USER ||--o{ AUDIT_LOG : generates
+    USER ||--o{ NOTIFICATION : receives
+
+    USER {
+        bigint id PK
+        string username UK
+        string email UK
+        string password_hash
+        boolean enabled
+    }
+    ROLE {
+        bigint id PK
+        string name UK
+    }
+    FACILITY {
+        bigint id PK
+        string code UK
+        string name
+        string status
+    }
+    PRODUCTION_LINE {
+        bigint id PK
+        string code UK
+        bigint facility_id FK
+        string status
+    }
+    BIOREACTOR {
+        bigint id PK
+        string code UK
+        bigint production_line_id FK
+        string status
+        double capacity_liters
+    }
+    PROCESS_SENSOR {
+        bigint id PK
+        string sensor_tag UK
+        bigint bioreactor_id FK
+        string parameter_type
+    }
+    PROCESS_READING {
+        bigint id PK
+        bigint bioreactor_id FK
+        bigint fermentation_run_id FK
+        string parameter_type
+        double reading_value
+        timestamp recorded_at
+    }
+    FERMENTATION_RUN {
+        bigint id PK
+        string run_code UK
+        bigint bioreactor_id FK
+        string status
+    }
+    PRODUCTION_BATCH {
+        bigint id PK
+        string batch_code UK
+        bigint fermentation_run_id FK
+        string status
+        double yield_percent
+    }
+    RAW_MATERIAL {
+        bigint id PK
+        string material_code UK
+        double quantity_on_hand
+    }
+    MATERIAL_USAGE {
+        bigint id PK
+        bigint raw_material_id FK
+        bigint production_batch_id FK
+        double quantity
+    }
+    PROCESS_PARAMETER {
+        bigint id PK
+        bigint fermentation_run_id FK
+        string parameter_type
+        double target_value
+    }
+    QUALITY_MEASUREMENT {
+        bigint id PK
+        bigint production_batch_id FK
+        string parameter
+        double measured_value
+        string status
+    }
+    PROCESS_DEVIATION {
+        bigint id PK
+        string deviation_code
+        string severity
+        string status
+    }
+    CONTAMINATION_ALERT {
+        bigint id PK
+        bigint bioreactor_id FK
+        string severity
+        boolean acknowledged
+    }
+    EQUIPMENT {
+        bigint id PK
+        string asset_tag UK
+        bigint facility_id FK
+        string status
+        double health_score
+    }
+    EQUIPMENT_MAINTENANCE {
+        bigint id PK
+        bigint equipment_id FK
+        string status
+        timestamp scheduled_date
+    }
+    YIELD_PREDICTION {
+        bigint id PK
+        bigint production_batch_id FK
+        double predicted_yield_percent
+        string model_version
+    }
+    PRODUCTION_METRIC {
+        bigint id PK
+        bigint facility_id FK
+        date metric_date
+        double average_yield_percent
+    }
+    AUDIT_LOG {
+        bigint id PK
+        bigint user_id FK
+        string action
+        timestamp event_time
+    }
+    NOTIFICATION {
+        bigint id PK
+        bigint user_id FK
+        string type
+        boolean is_read
+    }

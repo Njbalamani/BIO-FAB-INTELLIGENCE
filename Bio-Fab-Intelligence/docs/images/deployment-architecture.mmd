@@ -1,0 +1,19 @@
+flowchart TB
+    subgraph Host["Host / server"]
+        subgraph Compose["Docker Compose network"]
+            FE["frontend<br/>Nginx :8088→80"]
+            BE["backend<br/>Spring Boot :8080"]
+            AIS["ai-service<br/>FastAPI :8000"]
+            PG[("timescaledb<br/>PostgreSQL :5432")]
+            RD[("redis :6379")]
+            MB[("mqtt :1883")]
+        end
+        AGENT["host monitor / gateway<br/>(systemd)"]
+    end
+    Internet([Clients]) --> FE
+    FE --> BE
+    BE --> PG
+    BE --> RD
+    BE --> AIS
+    MB --- AGENT
+    AGENT --> BE

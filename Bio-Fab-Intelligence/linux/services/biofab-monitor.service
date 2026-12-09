@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# =====================================================================
+# BioFab Intelligence - system monitoring agent service
+# =====================================================================
+[Unit]
+Description=BioFab System Monitoring Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=biofab
+Group=biofab
+EnvironmentFile=/etc/biofab/monitor.env
+WorkingDirectory=/opt/biofab
+ExecStart=/opt/biofab/monitor-venv/bin/python /opt/biofab/system_monitor.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

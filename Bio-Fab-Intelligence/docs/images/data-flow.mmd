@@ -1,0 +1,53 @@
+flowchart LR
+    subgraph Sources
+        UI["User input<br/>(SPA forms)"]
+        HOST["Host monitor<br/>(psutil)"]
+        SENS["MQTT sensor topics"]
+    end
+
+    subgraph Ingestion
+        APIIN["REST endpoints<br/>/api/v1/*"]
+        AGENTIN["/infrastructure/ingest<br/>(X-Agent-Key)"]
+        GW["MQTT gateway<br/>batch + spool"]
+    end
+
+    subgraph Validation
+        VAL["Bean Validation<br/>payload & limits"]
+    end
+
+    subgraph Processing
+        SVC["Service layer<br/>business rules"]
+        AGG["Analytics aggregation"]
+    end
+
+    subgraph Analysis
+        ML["FastAPI AI service<br/>predictions + SHAP"]
+    end
+
+    subgraph Storage
+        PG[("PostgreSQL")]
+        TS[("TimescaleDB<br/>process_readings")]
+        CACHE[("Redis")]
+    end
+
+    subgraph Output
+        RES["ApiResponse envelope"]
+        DASH["Dashboards / charts"]
+    end
+
+    UI --> APIIN
+    HOST --> AGENTIN
+    SENS --> GW --> APIIN
+    APIIN --> VAL
+    AGENTIN --> VAL
+    VAL --> SVC
+    SVC --> PG
+    SVC --> TS
+    SVC --> CACHE
+    SVC --> AGG
+    SVC -->|proxy| ML
+    ML --> RES
+    AGG --> RES
+    PG --> RES
+    TS --> RES
+    RES --> DASH

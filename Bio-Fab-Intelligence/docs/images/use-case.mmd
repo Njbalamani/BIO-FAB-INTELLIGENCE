@@ -1,0 +1,18 @@
+flowchart LR
+    Viewer([Viewer])
+    Analyst([Analyst])
+    Operator([Operator])
+    Manager([Manager])
+    Admin([Admin])
+
+    Viewer --> R1[Browse dashboards & data]
+    Analyst --> R1
+    Analyst --> R2[View analytics & AI insights]
+    Operator --> R3[Record runs, readings & quality]
+    Manager --> R3
+    Manager --> R4[Manage lines, equipment, maintenance]
+    Manager --> R5[Review deviations & contamination]
+    Admin --> R6[Manage users & roles]
+    Admin --> R7[Review audit logs]
+    All([All roles]) --> R8[Sign in / refresh token]
+    Agent([Telemetry agent]) --> R9[Post host metrics via agent key]

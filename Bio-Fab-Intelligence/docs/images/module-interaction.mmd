@@ -1,0 +1,15 @@
+flowchart TB
+    SPA[React SPA] -->|REST| API[Spring Boot API]
+    API --> AUTH[Auth & Security]
+    API --> DOMAIN[Domain controllers]
+    API --> ANALYTICS[Analytics service]
+    API --> AIPROXY[AI proxy service]
+    API --> INFRA[Infrastructure]
+    AUTH --> USER[User / Role repos]
+    DOMAIN --> REPOS[Module repositories]
+    ANALYTICS --> REPOS
+    INFRA --> NODEREPO[Node metric repo]
+    REPOS --> DB[(PostgreSQL)]
+    USER --> DB
+    NODEREPO --> DB
+    AIPROXY --> MLSVC[FastAPI AI service]
